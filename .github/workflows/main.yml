@@ -24,6 +24,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Accept Android SDK Licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
       - name: Build Debug APK
         run: |
           GRADLEW_PATH=$(find project_src -name "gradlew" | head -n 1)
@@ -40,4 +43,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: project_src/**/app/
+          path: project_src/**/app/build/outputs/apk/debug/*.apk
